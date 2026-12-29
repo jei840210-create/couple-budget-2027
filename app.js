@@ -49,6 +49,7 @@
   let householdId = null;
   let householdData = null;
   let cloudTxs = new Map();
+  let cloudDocIds = new Map();
   let cloudBudget = 0;
   let unsubHousehold = null;
   let unsubItems = null;
@@ -389,7 +390,8 @@
       }, now);
       $('saveTx').disabled = true;
       try {
-        await fbDb.collection('households').doc(householdId).collection('items').doc(id).set(obj);
+        const docId = cloudDocIds.get(id) || id;
+        await fbDb.collection('households').doc(householdId).collection('items').doc(docId).set(obj);
       } catch (e) {
         console.error(e);
         showToast('저장하지 못했어요. 연결을 확인해 주세요');
@@ -429,7 +431,8 @@
       const prev = cloudTxs.get(id);
       if (prev) {
         try {
-          await fbDb.collection('households').doc(householdId).collection('items').doc(id)
+          const docId = cloudDocIds.get(id) || id;
+          await fbDb.collection('households').doc(householdId).collection('items').doc(docId)
             .set(cleanTxDoc(Object.assign({}, prev, { deleted: true }), new Date().toISOString()));
         } catch (e) {
           console.error(e);
@@ -771,6 +774,7 @@
     householdId = null;
     householdData = null;
     cloudTxs = new Map();
+    cloudDocIds = new Map();
     cloudBudget = 0;
     resetLogout();
     updateSettingsUI();
@@ -865,6 +869,7 @@
     householdId = hid;
     householdData = null;
     cloudTxs = new Map();
+    cloudDocIds = new Map();
     cloudBudget = 0;
 
     await new Promise(resolve => {
@@ -892,10 +897,22 @@
 
     unsubItems = fbDb.collection('households').doc(hid).collection('items').onSnapshot(qs => {
       qs.docChanges().forEach(ch => {
-        if (ch.type === 'removed') cloudTxs.delete(ch.doc.id);
-        else {
-          const data = ch.doc.data();
-          if (data) cloudTxs.set(ch.doc.id, data);
+        if (ch.type === 'removed') {
+          cloudTxs.delete(ch.doc.id);
+          cloudDocIds.delete(ch.doc.id);
+          cloudTxs.forEach((v, k) => {
+            if (v && v.id === ch.doc.id) {
+              cloudTxs.delete(k);
+              cloudDocIds.delete(k);
+            }
+          });
+          return;
+        }
+        const data = ch.doc.data();
+        if (data) {
+          const txId = String(data.id || ch.doc.id);
+          cloudTxs.set(txId, data);
+          cloudDocIds.set(txId, ch.doc.id);
         }
       });
       updateSettingsUI();
