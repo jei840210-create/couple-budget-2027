@@ -2,8 +2,8 @@
 
 2027년 부부 가계부 웹 앱 (PWA). 폰 홈 화면에 추가하면 앱처럼 열립니다.
 
-- 주소: https://jei840210-create.github.io/-millimeter-schedule/couple-budget-2027/
-- 저장소: https://github.com/jei840210-create/-millimeter-schedule (하위 폴더 `couple-budget-2027/`)
+- 주소: https://jei840210-create.github.io/couple-budget-2027/
+- 저장소: https://github.com/jei840210-create/couple-budget-2027
 
 ## 기능
 

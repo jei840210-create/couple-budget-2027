@@ -3,6 +3,7 @@
   "short_name": "부부가계부",
   "description": "2027년 부부 가계부 — 지출 기록, 항목별 통계, 월 예산 관리",
   "lang": "ko",
+  "id": "/couple-budget-2027/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
