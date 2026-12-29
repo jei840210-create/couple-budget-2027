@@ -834,16 +834,21 @@
     const hid = inv.householdId;
     if (!hid) { lastJoinError = '초대 정보가 올바르지 않아요.'; return null; }
     const hRef = fbDb.collection('households').doc(hid);
-    const hSnap = await hRef.get();
-    if (!hSnap.exists) { lastJoinError = '초대한 가계부를 찾을 수 없어요.'; return null; }
-    const h = hSnap.data() || {};
-    const members = Array.isArray(h.memberUids) ? h.memberUids : [];
-    if (!members.includes(user.uid)) {
-      if (members.length >= 2) {
-        lastJoinError = '이 가계부는 이미 두 사람이 함께 쓰고 있어요.';
-        return null;
-      }
+    // 규칙상 아직 멤버가 아니면 가계부 문서를 먼저 읽을 수 없으므로,
+    // memberUids에 나를 더하는 업데이트를 먼저 시도한다.
+    // 이미 멤버면 바뀌는 값이 없어 그대로 허용되고, 두 명이 꽉 찼으면 규칙이 거부한다.
+    try {
       await hRef.update({ memberUids: window.firebase.firestore.FieldValue.arrayUnion(user.uid) });
+    } catch (e) {
+      const errCode = (e && e.code) || '';
+      if (errCode === 'permission-denied') {
+        lastJoinError = '이 가계부는 이미 두 사람이 함께 쓰고 있어요. 새 초대 링크를 받아 주세요.';
+      } else if (errCode === 'not-found') {
+        lastJoinError = '초대한 가계부를 찾을 수 없어요.';
+      } else {
+        lastJoinError = friendlyAuthError(e);
+      }
+      return null;
     }
     await fbDb.collection('users').doc(user.uid).set({
       householdId: hid,
