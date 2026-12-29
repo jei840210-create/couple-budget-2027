@@ -666,3 +666,225 @@ a:focus-visible {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
+
+/* ---------- Settings sheet sections (계정 · 실시간 연동 · 아내 초대하기) ---------- */
+.set-sep {
+  height: 1px;
+  background: var(--fill-strong);
+  margin: 20px 0 14px;
+}
+.set-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--quiet);
+  margin: 0 0 8px;
+  letter-spacing: 0.01em;
+}
+.set-account {
+  background: var(--fill);
+  border-radius: var(--radius-in);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.set-email {
+  font-size: 14px;
+  font-weight: 600;
+  word-break: break-all;
+}
+.set-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--quiet);
+  font-weight: 600;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--faint);
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.ok { background: var(--green); }
+.status-dot.off { background: var(--amber); }
+.set-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 10px;
+}
+.set-btn.armed {
+  background: var(--fill-strong);
+  color: var(--red);
+}
+.danger-text { color: var(--red); }
+.invite-code {
+  background: var(--fill);
+  border-radius: var(--radius-in);
+  padding: 14px;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 4px;
+}
+.invite-link {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--faint);
+  word-break: break-all;
+  line-height: 1.4;
+  text-align: center;
+}
+.invite-joined {
+  background: var(--fill);
+  border-radius: var(--radius-in);
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ---------- Migration card ---------- */
+.migrate-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ---------- Login screen (matte black) ---------- */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: var(--ground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+.auth-screen[hidden] { display: none; }
+.auth-box {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: auto 0;
+}
+.auth-brand {
+  text-align: center;
+  margin-bottom: 6px;
+}
+.auth-mark {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  margin: 0 auto 14px;
+  display: block;
+}
+.auth-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.auth-sub {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+  line-height: 1.5;
+}
+.auth-msg {
+  background: var(--fill);
+  color: var(--red);
+  border-radius: var(--radius-in);
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+.auth-msg.info { color: var(--text); }
+.auth-msg[hidden] { display: none; }
+.auth-google {
+  width: 100%;
+  min-height: 52px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: var(--key);
+  color: var(--on-key);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease-out;
+}
+.auth-google:active { transform: scale(.97); }
+.auth-google:disabled { opacity: .5; cursor: default; }
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--faint);
+  font-size: 12px;
+  margin: 2px 0;
+}
+.auth-or::before,
+.auth-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--fill-strong);
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.auth-submit {
+  flex: none;
+  width: 100%;
+  min-height: 48px;
+  font-size: 14px;
+}
+.auth-submit:disabled { opacity: .5; cursor: default; }
+.auth-link {
+  background: none;
+  border: 0;
+  color: var(--quiet);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.auth-link:active { opacity: .7; }
+.auth-link:disabled { opacity: .4; cursor: default; }
+.auth-foot {
+  margin-top: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.auth-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--faint);
+  line-height: 1.5;
+  text-align: center;
+}
