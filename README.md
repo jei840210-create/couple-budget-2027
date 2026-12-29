@@ -4,6 +4,7 @@
 
 - 주소: https://jei840210-create.github.io/couple-budget-2027/
 - 저장소: https://github.com/jei840210-create/couple-budget-2027
+- 배포: GitHub Pages가 `gh-pages` 브랜치 루트에서 빌드합니다. 고친 뒤에는 `main`과 `gh-pages` 두 브랜치에 같은 내용을 올려 주세요.
 
 ## 기능
 
