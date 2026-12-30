@@ -301,6 +301,12 @@
     return `2027-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   }
 
+  function syncModalLock() {
+    const anyOpen = $('txOverlay').classList.contains('open') || $('budgetOverlay').classList.contains('open');
+    document.documentElement.classList.toggle('modal-open', anyOpen);
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
+
   function openAdd() {
     editingId = null;
     deleteArmed = false;
@@ -315,6 +321,7 @@
     syncSeg('paySeg', formPay);
     renderCatGrid();
     $('txOverlay').classList.add('open');
+    syncModalLock();
     setTimeout(() => $('txAmount').focus(), 80);
   }
 
@@ -337,10 +344,12 @@
     syncSeg('paySeg', formPay);
     renderCatGrid();
     $('txOverlay').classList.add('open');
+    syncModalLock();
   }
 
   function closeTx() {
     $('txOverlay').classList.remove('open');
+    syncModalLock();
   }
 
   // Firestore에는 앱에 필요한 필드만 저장한다
@@ -1146,9 +1155,23 @@
     const b = loadBudget();
     $('budgetInput').value = b > 0 ? fmt(b) : '';
     $('budgetOverlay').classList.add('open');
+    syncModalLock();
   });
-  $('closeBudget').addEventListener('click', () => $('budgetOverlay').classList.remove('open'));
-  $('budgetOverlay').addEventListener('click', e => { if (e.target === $('budgetOverlay')) $('budgetOverlay').classList.remove('open'); });
+  $('closeBudget').addEventListener('click', () => {
+    $('budgetOverlay').classList.remove('open');
+    syncModalLock();
+  });
+  $('budgetOverlay').addEventListener('click', e => {
+    if (e.target === $('budgetOverlay')) {
+      $('budgetOverlay').classList.remove('open');
+      syncModalLock();
+    }
+  });
+  ['txOverlay', 'budgetOverlay'].forEach(id => {
+    $(id).addEventListener('touchmove', e => {
+      if (e.target === $(id)) e.preventDefault();
+    }, { passive: false });
+  });
 
   $('saveBudget').addEventListener('click', async () => {
     const b = parseNum($('budgetInput').value);
@@ -1167,6 +1190,7 @@
       else localStorage.removeItem(KEY_BUDGET);
     }
     $('budgetOverlay').classList.remove('open');
+    syncModalLock();
     render();
     showToast(b > 0 ? `월 예산 ${fmt(b)}원으로 저장했어요` : '예산 설정을 해제했어요');
   });
@@ -1271,6 +1295,7 @@
 
   $('loginFromSettings').addEventListener('click', () => {
     $('budgetOverlay').classList.remove('open');
+    syncModalLock();
     localOnly = false;
     showAuthScreen();
   });
@@ -1285,6 +1310,7 @@
     }
     resetLogout();
     $('budgetOverlay').classList.remove('open');
+    syncModalLock();
     try { await fbAuth.signOut(); } catch (e) { console.error(e); }
     showToast('로그아웃했어요');
   });
